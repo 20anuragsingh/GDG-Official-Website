@@ -314,7 +314,7 @@ const EventsTimelineWithUpcoming = () => {
                 </MotionDiv>
               </div>
 
-              <MotionDiv
+              {/* "live now button-" <MotionDiv
                 className="absolute inset-x-0 bottom-[5%] z-30 flex flex-col items-center px-4 text-center sm:bottom-[6%]"
                 style={{ x: countX, y: countY }}
               >
@@ -346,7 +346,7 @@ const EventsTimelineWithUpcoming = () => {
                     LIVE NOW
                   </h3>
                 )}
-              </MotionDiv>
+              </MotionDiv> */}
 
               <div className="pointer-events-none absolute right-4 top-4 z-50 flex h-9 w-9 -translate-x-2 translate-y-2 items-center justify-center rounded-full border border-fuchsia-200/30 bg-black/60 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 sm:h-11 sm:w-11">
                 <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5" />
