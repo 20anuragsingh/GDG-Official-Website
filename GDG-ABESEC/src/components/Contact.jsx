@@ -9,8 +9,10 @@ import {
   MessageSquare,
   Loader2,
 } from "lucide-react";
-import { useState } from "react";
+import { useState , useEffect} from "react";
 import PageHero from "./PageHero";
+import Navbar from "./ui/Navbar";
+import logo from "../assets/gdg-logo.png";
 
 export default function Contact() {
   /* ================= EXISTING LOGIC (UNCHANGED) ================= */
@@ -216,50 +218,7 @@ export default function Contact() {
         `}
       </style>
 
-      {/* ================= UPDATED BRANDING ================= */}
-      <div className="fixed top-4 left-4 md:top-8 md:left-8 z-20 flex flex-col gap-2 pointer-events-none">
-        <div className="flex items-center gap-2 pointer-events-auto">
-          <img
-            src={logo}
-            className="h-8 w-10 sm:h-12 sm:w-14 md:h-14 md:w-20"
-            alt="gdgLogo"
-          />
-
-          <AnimatePresence>
-            {showBrandText && (
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="flex items-center gap-0.5 font-bold text-xl sm:text-2xl md:text-3xl"
-              >
-                <span className="text-blue-500">G</span>
-                <span className="text-red-500">o</span>
-                <span className="text-yellow-300">o</span>
-                <span className="text-green-500">g</span>
-                <span className="text-blue-500">l</span>
-                <span className="text-red-500">e</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <AnimatePresence>
-          {showBrandText && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="text-white text-sm sm:text-base md:text-lg tracking-wide ml-0.5"
-            >
-              Developer Groups
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
+   
       {/* ================= UPDATED NAVBAR ================= */}
       {/* Moved outside motion.section for correct fixed positioning */}
       <Navbar className={navAnimationClass} />
