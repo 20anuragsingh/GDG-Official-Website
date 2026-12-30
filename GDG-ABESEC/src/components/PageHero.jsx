@@ -15,7 +15,7 @@ export function HeroGrid() {
 
 export default function PageHero({ eyebrow, title, summary, children, action }) {
   return (
-    <section className="gdg-hero relative flex items-center justify-center overflow-hidden bg-black" aria-labelledby="gdg-page-heading">
+    <section className="gdg-hero relative flex items-center justify-center overflow-hidden bg-black text-white" aria-labelledby="gdg-page-heading">
       <HeroGrid />
       <div className="gdg-container gdg-hero-copy relative z-10 text-center">
         <Motion.p

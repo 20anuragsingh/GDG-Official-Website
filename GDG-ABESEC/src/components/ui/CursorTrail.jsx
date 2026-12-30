@@ -30,22 +30,17 @@ export default function CursorTrail({ legacy = false }) {
       ringY: -100,
       dotX: -100,
       dotY: -100,
-      size: RING_DEFAULT,
+      w: RING_DEFAULT,
+      h: RING_DEFAULT,
     };
     let frame;
     let lockElement = null;
-    let lockRect = null;
     let interactive = false;
     let label = "";
 
-    // Cache target geometry in input/scroll handlers, never in the animation loop.
-    const updateTarget = (target, refresh = false) => {
+    const updateTarget = (target) => {
       if (!(target instanceof Element)) return;
-      const nextLock = target.closest("[data-cursor-lock]");
-      if (nextLock !== lockElement || refresh) {
-        lockElement = nextLock;
-        lockRect = nextLock?.getBoundingClientRect() ?? null;
-      }
+      lockElement = target.closest("[data-cursor-lock]");
       interactive = Boolean(target.closest("a, button, [role='button']"));
       const nextLabel =
         target.closest("[data-cursor-label]")?.dataset.cursorLabel ?? "";
@@ -64,29 +59,25 @@ export default function CursorTrail({ legacy = false }) {
     };
     function loop() {
       frame = undefined;
-      const lockX = lockRect ? lockRect.left + lockRect.width / 2 : 0;
-      const lockY = lockRect ? lockRect.top + lockRect.height / 2 : 0;
-      const locked =
-        lockRect &&
-        Math.hypot(position.x - lockX, position.y - lockY) <=
-          lockRect.width / 2;
-      const targetX = locked ? lockX : position.x;
-      const targetY = locked ? lockY : position.y;
-      const targetSize = label
-        ? 64
-        : locked
-          ? lockRect.width + RING_PAD
-          : interactive
-            ? 40
-            : RING_DEFAULT;
+      // Dock items grow and stretch into pills on hover, so measure every frame.
+      const rect = lockElement?.isConnected
+        ? lockElement.getBoundingClientRect()
+        : null;
+      const locked = Boolean(rect);
+      const targetX = locked ? rect.left + rect.width / 2 : position.x;
+      const targetY = locked ? rect.top + rect.height / 2 : position.y;
+      const freeSize = label ? 64 : interactive ? 40 : RING_DEFAULT;
+      const targetW = locked ? rect.width + RING_PAD : freeSize;
+      const targetH = locked ? rect.height + RING_PAD : freeSize;
       const ringLerp = reducedMotion.matches ? 1 : locked ? 0.28 : 0.18;
       const dotLerp = reducedMotion.matches ? 1 : locked ? 0.35 : 0.3;
       position.ringX += (targetX - position.ringX) * ringLerp;
       position.ringY += (targetY - position.ringY) * ringLerp;
       position.dotX += (targetX - position.dotX) * dotLerp;
       position.dotY += (targetY - position.dotY) * dotLerp;
-      position.size +=
-        (targetSize - position.size) * (reducedMotion.matches ? 1 : 0.22);
+      const sizeLerp = reducedMotion.matches ? 1 : 0.22;
+      position.w += (targetW - position.w) * sizeLerp;
+      position.h += (targetH - position.h) * sizeLerp;
       const dx = position.dotX - position.ringX;
       const dy = position.dotY - position.ringY;
       const distance = Math.hypot(dx, dy);
@@ -94,31 +85,36 @@ export default function CursorTrail({ legacy = false }) {
         position.dotX = position.ringX + (dx * 30) / distance;
         position.dotY = position.ringY + (dy * 30) / distance;
       }
+      if (locked) dotRef.current.style.opacity = "0"; // keep the dot off the label
       cursorRef.current.style.transform = `translate3d(${position.ringX}px, ${position.ringY}px, 0)`;
-      ringRef.current.style.transform = `translate(-50%, -50%) scale(${position.size / RING_DEFAULT})`;
+      // width/height, not scale(): scale can't make a pill and thickens the border
+      ringRef.current.style.width = `${position.w}px`;
+      ringRef.current.style.height = `${position.h}px`;
       dotRef.current.style.transform = `translate3d(${position.dotX}px, ${position.dotY}px, 0) translate(-50%, -50%)`;
       const remaining =
         Math.abs(targetX - position.ringX) +
         Math.abs(targetY - position.ringY) +
         Math.abs(targetX - position.dotX) +
         Math.abs(targetY - position.dotY) +
-        Math.abs(targetSize - position.size);
-      if (remaining > 0.1) wake();
+        Math.abs(targetW - position.w) +
+        Math.abs(targetH - position.h);
+      if (locked || remaining > 0.1) wake();
     }
     const handleMove = (event) => {
       if (event.pointerType === "touch") return;
       position.x = event.clientX;
       position.y = event.clientY;
-      updateTarget(event.target, true);
+      updateTarget(event.target);
       cursorRef.current.style.opacity = "1";
       dotRef.current.style.opacity = label ? "0" : "1";
       wake();
     };
     const refreshTarget = () => {
-      updateTarget(document.elementFromPoint(position.x, position.y), true);
+      updateTarget(document.elementFromPoint(position.x, position.y));
       wake();
     };
     const hide = () => {
+      lockElement = null; // lets the animation loop stop
       cursorRef.current.style.opacity = "0";
       dotRef.current.style.opacity = "0";
     };

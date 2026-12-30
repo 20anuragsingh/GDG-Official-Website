@@ -1,0 +1,353 @@
+diff --git a/GDG-ABESEC/src/components/Contact.jsx b/GDG-ABESEC/src/components/Contact.jsx
+index 786171d..e414410 100644
+--- a/GDG-ABESEC/src/components/Contact.jsx
++++ b/GDG-ABESEC/src/components/Contact.jsx
+@@ -9,10 +9,8 @@ import {
+   MessageSquare,
+   Loader2,
+ } from "lucide-react";
+-import { useState , useEffect} from "react";
++import { useState } from "react";
+ import PageHero from "./PageHero";
+-import Navbar from "./ui/Navbar";
+-import logo from "../assets/gdg-logo.png";
+ 
+ export default function Contact() {
+   /* ================= EXISTING LOGIC (UNCHANGED) ================= */
+@@ -149,169 +147,13 @@ export default function Contact() {
+     },
+   };
+ 
+-  /* ================= NEW SCROLL LOGIC ================= */
+-  // 1. Branding Visibility State (Visible ONLY when scroll < windowHeight)
+-  const [showBrandText, setShowBrandText] = useState(true);
+-
+-  // 2. Navbar Visibility State (Hide on Down, Show on Up)
+-  const [isNavbarVisible, setIsNavbarVisible] = useState(true);
+-
+-  useEffect(() => {
+-    let lastScrollY = window.scrollY;
+-
+-    const handleScroll = () => {
+-      const currentScrollY = window.scrollY;
+-      const windowHeight = window.innerHeight;
+-
+-      // Logic A: Branding Text (100vh check)
+-      setShowBrandText(currentScrollY < windowHeight);
+-
+-      // Logic B: Navbar Smart Scroll (Hide Down / Show Up)
+-      if (currentScrollY < lastScrollY || currentScrollY < 10) {
+-        setIsNavbarVisible(true);
+-      } else if (currentScrollY > lastScrollY && currentScrollY > 10) {
+-        setIsNavbarVisible(false);
+-      }
+-
+-      lastScrollY = currentScrollY;
+-    };
+-
+-    window.addEventListener("scroll", handleScroll, { passive: true });
+-    return () => window.removeEventListener("scroll", handleScroll);
+-  }, []);
+-
+-  // Shared class for Navbar Animation
+-  const navAnimationClass = `transition-transform duration-300 ease-in-out ${isNavbarVisible ? "translate-y-0" : "-translate-y-[250%]"
+-    }`;
+-
+   return (
+     <>
+-      <style>
+-        {`
+-          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+-          @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+-
+-          * {
+-            font-family: 'Inter', sans-serif;
+-          }
+-
+-          html {
+-            scroll-behavior: smooth;
+-          }
+-
+-          ::-webkit-scrollbar {
+-            width: 6px;
+-          }
+-          
+-          ::-webkit-scrollbar-track {
+-            background: black;
+-          }
+-          
+-          ::-webkit-scrollbar-thumb {
+-            background: #333;
+-            border-radius: 3px;
+-          }
+-          
+-          ::-webkit-scrollbar-thumb:hover {
+-            background: #444;
+-          }
+-        `}
+-      </style>
+-
+-   
+-      {/* ================= UPDATED NAVBAR ================= */}
+-      {/* Moved outside motion.section for correct fixed positioning */}
+-      <Navbar className={navAnimationClass} />
+-
+-      {/* Hero Section - PRESERVED EXACTLY */}
+-      <motion.section
+-        initial={{ opacity: 0 }}
+-        animate={{ opacity: 1 }}
+-        transition={{ duration: 1 }}
+-        className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden"
+-      >
+-        <div className="absolute inset-0 opacity-10">
+-          <div className="absolute top-1/4 left-0 w-full h-px bg-white"></div>
+-          <div className="absolute top-1/2 left-0 w-full h-px bg-white"></div>
+-          <div className="absolute top-3/4 left-0 w-full h-px bg-white"></div>
+-          <div className="absolute top-0 left-1/4 h-full w-px bg-white"></div>
+-          <div className="absolute top-0 left-1/2 h-full w-px bg-white"></div>
+-          <div className="absolute top-0 left-3/4 h-full w-px bg-white"></div>
+-        </div>
+-
+-        <div className="relative z-10 max-w-6xl mx-auto text-center">
+-          <motion.div
+-            initial={{ y: 30, opacity: 0 }}
+-            animate={{ y: 0, opacity: 1 }}
+-            transition={{ duration: 0.8, delay: 0.2 }}
+-            className="mb-6"
+-          >
+-            <span className="inline-block px-4 py-2 bg-white text-black text-sm font-semibold tracking-wider">
+-              IDEAS INTO ACTION
+-            </span>
+-          </motion.div>
+-
+-          <motion.h1
+-            initial={{ y: -50, opacity: 0 }}
+-            animate={{ y: 0, opacity: 1 }}
+-            transition={{ duration: 0.6, delay: 0.2 }}
+-            className="relative inline-block px-4 text-6xl md:text-8xl lg:text-9xl font-black mb-8 tracking-tighter"
+-            style={{
+-              background: "linear-gradient(135deg, #fff 0%, #888 100%)",
+-              WebkitBackgroundClip: "text",
+-              WebkitTextFillColor: "transparent",
+-              backgroundClip: "text",
+-            }}
+-          >
+-            <motion.span
+-              initial={{ backgroundSize: "0% 4px" }}
+-              animate={{ backgroundSize: "100% 4px" }}
+-              transition={{ duration: 0.5, delay: 0.8, ease: "easeOut" }}
+-              className="
+-            inline
+-            leading-[1.25]
+-            bg-[linear-gradient(#ffffff,#ffffff)]
+-            bg-no-repeat
+-            bg-[position:50%_100%]
+-            pb-1
+-            [box-decoration-break:clone]
+-            [-webkit-box-decoration-break:clone]
+-            ">
+-              GET IN TOUCH
+-            </motion.span>
+-
+-          </motion.h1>
+-
+-          <motion.p
+-            initial={{ y: 30, opacity: 0 }}
+-            animate={{ y: 0, opacity: 1 }}
+-            transition={{ duration: 0.8, delay: 0.6 }}
+-            className="text-base md:text-xl text-gray-500 max-w-3xl mx-auto mb-12"
+-            style={{
+-              letterSpacing: "0.15em",
+-              textTransform: "uppercase",
+-              fontWeight: 300,
+-            }}
+-          >
+-            Share your thoughts, questions, or feedback — we'd love to hear
+-            it.{" "}
+-          </motion.p>
+-
+-          <motion.div
+-            initial={{ opacity: 0 }}
+-            animate={{ opacity: 1 }}
+-            transition={{ duration: 0.8, delay: 0.8 }}
+-            className="flex items-center justify-center gap-2 text-gray-500 text-xs"
+-            style={{
+-              letterSpacing: "0.2em",
+-              textTransform: "uppercase",
+-              fontWeight: 500,
+-            }}
+-          >
+-            <span>Scroll down to explore</span>
+-          </motion.div>
+-        </div>
+-      </motion.section>
++      <PageHero
++        eyebrow="Ideas into action"
++        title="Get in touch"
++        summary="Share your thoughts, questions, or feedback. We'd love to hear it."
++      />
+ 
+       {/* REDESIGNED CONTACT SECTION (UNCHANGED) */}
+       <section className="gdg-section w-full bg-[#0a0a0a] text-white">
+diff --git a/GDG-ABESEC/src/components/PageHero.jsx b/GDG-ABESEC/src/components/PageHero.jsx
+index 5992f03..0c4611a 100644
+--- a/GDG-ABESEC/src/components/PageHero.jsx
++++ b/GDG-ABESEC/src/components/PageHero.jsx
+@@ -15,7 +15,7 @@ export function HeroGrid() {
+ 
+ export default function PageHero({ eyebrow, title, summary, children, action }) {
+   return (
+-    <section className="gdg-hero relative flex items-center justify-center overflow-hidden bg-black" aria-labelledby="gdg-page-heading">
++    <section className="gdg-hero relative flex items-center justify-center overflow-hidden bg-black text-white" aria-labelledby="gdg-page-heading">
+       <HeroGrid />
+       <div className="gdg-container gdg-hero-copy relative z-10 text-center">
+         <Motion.p
+diff --git a/GDG-ABESEC/src/components/ui/CursorTrail.jsx b/GDG-ABESEC/src/components/ui/CursorTrail.jsx
+index d35f28a..61f3ef7 100644
+--- a/GDG-ABESEC/src/components/ui/CursorTrail.jsx
++++ b/GDG-ABESEC/src/components/ui/CursorTrail.jsx
+@@ -30,22 +30,17 @@ export default function CursorTrail({ legacy = false }) {
+       ringY: -100,
+       dotX: -100,
+       dotY: -100,
+-      size: RING_DEFAULT,
++      w: RING_DEFAULT,
++      h: RING_DEFAULT,
+     };
+     let frame;
+     let lockElement = null;
+-    let lockRect = null;
+     let interactive = false;
+     let label = "";
+ 
+-    // Cache target geometry in input/scroll handlers, never in the animation loop.
+-    const updateTarget = (target, refresh = false) => {
++    const updateTarget = (target) => {
+       if (!(target instanceof Element)) return;
+-      const nextLock = target.closest("[data-cursor-lock]");
+-      if (nextLock !== lockElement || refresh) {
+-        lockElement = nextLock;
+-        lockRect = nextLock?.getBoundingClientRect() ?? null;
+-      }
++      lockElement = target.closest("[data-cursor-lock]");
+       interactive = Boolean(target.closest("a, button, [role='button']"));
+       const nextLabel =
+         target.closest("[data-cursor-label]")?.dataset.cursorLabel ?? "";
+@@ -64,29 +59,25 @@ export default function CursorTrail({ legacy = false }) {
+     };
+     function loop() {
+       frame = undefined;
+-      const lockX = lockRect ? lockRect.left + lockRect.width / 2 : 0;
+-      const lockY = lockRect ? lockRect.top + lockRect.height / 2 : 0;
+-      const locked =
+-        lockRect &&
+-        Math.hypot(position.x - lockX, position.y - lockY) <=
+-          lockRect.width / 2;
+-      const targetX = locked ? lockX : position.x;
+-      const targetY = locked ? lockY : position.y;
+-      const targetSize = label
+-        ? 64
+-        : locked
+-          ? lockRect.width + RING_PAD
+-          : interactive
+-            ? 40
+-            : RING_DEFAULT;
++      // Dock items grow and stretch into pills on hover, so measure every frame.
++      const rect = lockElement?.isConnected
++        ? lockElement.getBoundingClientRect()
++        : null;
++      const locked = Boolean(rect);
++      const targetX = locked ? rect.left + rect.width / 2 : position.x;
++      const targetY = locked ? rect.top + rect.height / 2 : position.y;
++      const freeSize = label ? 64 : interactive ? 40 : RING_DEFAULT;
++      const targetW = locked ? rect.width + RING_PAD : freeSize;
++      const targetH = locked ? rect.height + RING_PAD : freeSize;
+       const ringLerp = reducedMotion.matches ? 1 : locked ? 0.28 : 0.18;
+       const dotLerp = reducedMotion.matches ? 1 : locked ? 0.35 : 0.3;
+       position.ringX += (targetX - position.ringX) * ringLerp;
+       position.ringY += (targetY - position.ringY) * ringLerp;
+       position.dotX += (targetX - position.dotX) * dotLerp;
+       position.dotY += (targetY - position.dotY) * dotLerp;
+-      position.size +=
+-        (targetSize - position.size) * (reducedMotion.matches ? 1 : 0.22);
++      const sizeLerp = reducedMotion.matches ? 1 : 0.22;
++      position.w += (targetW - position.w) * sizeLerp;
++      position.h += (targetH - position.h) * sizeLerp;
+       const dx = position.dotX - position.ringX;
+       const dy = position.dotY - position.ringY;
+       const distance = Math.hypot(dx, dy);
+@@ -94,31 +85,36 @@ export default function CursorTrail({ legacy = false }) {
+         position.dotX = position.ringX + (dx * 30) / distance;
+         position.dotY = position.ringY + (dy * 30) / distance;
+       }
++      if (locked) dotRef.current.style.opacity = "0"; // keep the dot off the label
+       cursorRef.current.style.transform = `translate3d(${position.ringX}px, ${position.ringY}px, 0)`;
+-      ringRef.current.style.transform = `translate(-50%, -50%) scale(${position.size / RING_DEFAULT})`;
++      // width/height, not scale(): scale can't make a pill and thickens the border
++      ringRef.current.style.width = `${position.w}px`;
++      ringRef.current.style.height = `${position.h}px`;
+       dotRef.current.style.transform = `translate3d(${position.dotX}px, ${position.dotY}px, 0) translate(-50%, -50%)`;
+       const remaining =
+         Math.abs(targetX - position.ringX) +
+         Math.abs(targetY - position.ringY) +
+         Math.abs(targetX - position.dotX) +
+         Math.abs(targetY - position.dotY) +
+-        Math.abs(targetSize - position.size);
+-      if (remaining > 0.1) wake();
++        Math.abs(targetW - position.w) +
++        Math.abs(targetH - position.h);
++      if (locked || remaining > 0.1) wake();
+     }
+     const handleMove = (event) => {
+       if (event.pointerType === "touch") return;
+       position.x = event.clientX;
+       position.y = event.clientY;
+-      updateTarget(event.target, true);
++      updateTarget(event.target);
+       cursorRef.current.style.opacity = "1";
+       dotRef.current.style.opacity = label ? "0" : "1";
+       wake();
+     };
+     const refreshTarget = () => {
+-      updateTarget(document.elementFromPoint(position.x, position.y), true);
++      updateTarget(document.elementFromPoint(position.x, position.y));
+       wake();
+     };
+     const hide = () => {
++      lockElement = null; // lets the animation loop stop
+       cursorRef.current.style.opacity = "0";
+       dotRef.current.style.opacity = "0";
+     };
+diff --git a/GDG-ABESEC/src/components/ui/Navbar.jsx b/GDG-ABESEC/src/components/ui/Navbar.jsx
+index 20ea0a0..4e3f96b 100644
+--- a/GDG-ABESEC/src/components/ui/Navbar.jsx
++++ b/GDG-ABESEC/src/components/ui/Navbar.jsx
+@@ -161,8 +161,8 @@ const FloatingDockDesktop = ({ items, className }) => {
+    DOCK ITEM
+    - Softer magnification (peak 72 instead of 88, icon 30 instead of 36)
+    - Better-damped spring (one small overshoot, no wobble)
+-   - The label stays open when the item is hovered OR is the
+-     current page. Circle size and label space are separate
++   - The label opens only on hover. The current page is marked
++     by its brighter background. Circle size and label space are separate
+      springs so they can move independently.
+ ============================================================ */
+ 
+@@ -185,7 +185,7 @@ function IconContainer({ mouseX, title, icon, href, colorClass }) {
+ 
+   const { pathname, hash } = useLocation();
+   const active = isActiveHref(href, pathname, hash);
+-  const showLabel = hovered || active;
++  const showLabel = hovered;
+ 
+   // Measure the label's natural width (span is `w-max`)
+   useLayoutEffect(() => {
+@@ -208,7 +208,7 @@ function IconContainer({ mouseX, title, icon, href, colorClass }) {
+ 
+   useEffect(() => {
+     hover.set(hovered ? 1 : 0); // only hover pushes the circle to full size
+-    extra.set(showLabel ? labelW : 0); // hover OR active opens the label
++    extra.set(showLabel ? labelW : 0); // hover opens the label
+   }, [hovered, showLabel, labelW, hover, extra]);
+ 
+   // circle part and label part each get one spring

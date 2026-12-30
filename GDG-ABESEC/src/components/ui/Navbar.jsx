@@ -161,8 +161,8 @@ const FloatingDockDesktop = ({ items, className }) => {
    DOCK ITEM
    - Softer magnification (peak 72 instead of 88, icon 30 instead of 36)
    - Better-damped spring (one small overshoot, no wobble)
-   - The label stays open when the item is hovered OR is the
-     current page. Circle size and label space are separate
+   - The label opens only when the item is hovered. The current
+     page is marked by its brighter circle. Circle size and label space are separate
      springs so they can move independently.
 ============================================================ */
 
@@ -185,7 +185,7 @@ function IconContainer({ mouseX, title, icon, href, colorClass }) {
 
   const { pathname, hash } = useLocation();
   const active = isActiveHref(href, pathname, hash);
-  const showLabel = hovered || active;
+  const showLabel = hovered;
 
   // Measure the label's natural width (span is `w-max`)
   useLayoutEffect(() => {
@@ -208,7 +208,7 @@ function IconContainer({ mouseX, title, icon, href, colorClass }) {
 
   useEffect(() => {
     hover.set(hovered ? 1 : 0); // only hover pushes the circle to full size
-    extra.set(showLabel ? labelW : 0); // hover OR active opens the label
+    extra.set(showLabel ? labelW : 0); // only hover opens the label
   }, [hovered, showLabel, labelW, hover, extra]);
 
   // circle part and label part each get one spring
